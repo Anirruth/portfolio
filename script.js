@@ -5,7 +5,7 @@
   function getPreferredTheme() {
     const stored = localStorage.getItem('theme');
     if (stored) return stored;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return 'dark';
   }
 
   function applyTheme(theme) {
@@ -24,9 +24,7 @@
 
   // Only follow system changes if the user hasn't picked manually
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    if (!localStorage.getItem('theme')) {
-      applyTheme(e.matches ? 'dark' : 'light');
-    }
+    /* dark is the default; only an explicit toggle changes it */
   });
 
   // Active nav link on scroll
@@ -75,4 +73,13 @@
   }
   window.addEventListener('scroll', updateProgress, { passive: true });
   updateProgress();
+
+  // Cursor spotlight on cards and project rows
+  document.querySelectorAll('#security .skill-group, .workrow').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
 })();
